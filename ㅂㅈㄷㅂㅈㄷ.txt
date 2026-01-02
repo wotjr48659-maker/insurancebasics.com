@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8" />
+	<title>내보험 바로알기 - 무료 보험 점검 신청</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+			line-height: 1.6;
+			color: #222;
+			background: #f5f5f7;
+		}
+		.wrapper {
+			max-width: 780px;
+			margin: 0 auto;
+			padding: 24px 16px 40px;
+		}
+		header {
+			text-align: center;
+			margin-bottom: 28px;
+		}
+		header h1 {
+			font-size: 28px;
+			margin-bottom: 8px;
+		}
+		header p.subtitle {
+			font-size: 15px;
+			color: #555;
+		}
+		.badge {
+			display: inline-block;
+			font-size: 12px;
+			color: #0a84ff;
+			background: #e5f2ff;
+			padding: 4px 10px;
+			border-radius: 999px;
+			margin-bottom: 8px;
+		}
+		.section {
+			background: #fff;
+			border-radius: 14px;
+			padding: 18px 18px 16px;
+			margin-bottom: 16px;
+			box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+		}
+		.section h2 {
+			font-size: 18px;
+			margin-bottom: 8px;
+		}
+		.section p {
+			font-size: 14px;
+			color: #444;
+			margin-bottom: 8px;
+		}
+		.section ul {
+			list-style: none;
+			margin-top: 4px;
+		}
+		.section ul li {
+			font-size: 14px;
+			margin-bottom: 4px;
+			padding-left: 18px;
+			position: relative;
+		}
+		.section ul li::before {
+			content: "?";
+			position: absolute;
+			left: 4px;
+			top: 0;
+			color: #0a84ff;
+		}
+		.tag-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			margin-top: 8px;
+		}
+		.tag {
+			font-size: 12px;
+			padding: 3px 8px;
+			border-radius: 999px;
+			background: #f3f4f6;
+			color: #555;
+		}
+		.tag.strong {
+			background: #0a84ff;
+			color: #fff;
+		}
+		.highlight-box {
+			font-size: 13px;
+			background: #f9fafb;
+			padding: 10px 12px;
+			border-radius: 10px;
+			color: #444;
+			border: 1px solid #e5e7eb;
+			margin-top: 6px;
+		}
+		.highlight-box strong {
+			color: #111827;
+		}
+		.note {
+			font-size: 12px;
+			color: #777;
+		}
+		.badge-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			margin-top: 6px;
+		}
+		.badge-pill {
+			font-size: 11px;
+			padding: 3px 9px;
+			border-radius: 999px;
+			background: #fef3c7;
+			color: #92400e;
+		}
+
+		/* 폼 스타일 */
+		form {
+			margin-top: 10px;
+		}
+		label {
+			display: block;
+			font-size: 13px;
+			font-weight: 600;
+			margin-bottom: 4px;
+		}
+		input[type="text"],
+		input[type="tel"],
+		textarea {
+			width: 100%;
+			padding: 9px 10px;
+			font-size: 14px;
+			border-radius: 8px;
+			border: 1px solid #d1d5db;
+			outline: none;
+			transition: border-color 0.15s, box-shadow 0.15s;
+		}
+		input[type="text"]:focus,
+		input[type="tel"]:focus,
+		textarea:focus {
+			border-color: #0a84ff;
+			box-shadow: 0 0 0 1px rgba(10,132,255,0.15);
+		}
+		.field {
+			margin-bottom: 10px;
+		}
+		.required {
+			color: #ef4444;
+			margin-left: 2px;
+		}
+		.helper {
+			font-size: 11px;
+			color: #6b7280;
+			margin-top: 2px;
+		}
+		textarea {
+			min-height: 70px;
+			resize: vertical;
+		}
+		.privacy-box {
+			font-size: 11px;
+			background: #f9fafb;
+			border-radius: 10px;
+			border: 1px solid #e5e7eb;
+			padding: 10px 12px;
+			margin-bottom: 8px;
+			color: #4b5563;
+		}
+		.privacy-box strong {
+			color: #111827;
+		}
+		.privacy-consent {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 12px;
+			margin-bottom: 10px;
+			color: #374151;
+		}
+		.privacy-consent input {
+			width: 14px;
+			height: 14px;
+		}
+		button[type="submit"] {
+			width: 100%;
+			border: none;
+			border-radius: 999px;
+			padding: 12px 16px;
+			font-size: 15px;
+			font-weight: 600;
+			background: linear-gradient(135deg, #0a84ff, #2563eb);
+			color: #fff;
+			cursor: pointer;
+			transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
+			box-shadow: 0 10px 20px rgba(37,99,235,0.25);
+		}
+		button[type="submit"]:hover {
+			opacity: 0.95;
+			transform: translateY(-1px);
+			box-shadow: 0 14px 24px rgba(37,99,235,0.3);
+		}
+		button[type="submit"]:active {
+			opacity: 0.9;
+			transform: translateY(0);
+			box-shadow: 0 6px 14px rgba(37,99,235,0.2);
+		}
+		.footer {
+			text-align: center;
+			font-size: 11px;
+			color: #9ca3af;
+			margin-top: 18px;
+		}
+
+		@media (min-width: 768px) {
+			header h1 {
+				font-size: 32px;
+			}
+			.section {
+				padding: 20px 22px 18px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="wrapper">
+		<header>
+			<div class="badge">무료 보험 점검 · 방문 상담 가능</div>
+			<h1>내보험 바로알기</h1>
+			<p class="subtitle">보험, 혼자 고민하지 마세요. 지금 가입한 보험이 나에게 맞는지 함께 점검해드립니다.</p>
+		</header>
+
+		<section class="section">
+			<h2>이런 분께 추천드립니다</h2>
+			<ul>
+				<li>보험이 여러 개라 정리가 안 되고, 뭐가 뭔지 모르겠는 분</li>
+				<li>설계사 말만 듣고 가입해두고 한 번도 점검해본 적 없는 분</li>
+				<li>매달 나가는 보험료를 줄이고 싶은 분</li>
+				<li>부모님 / 자녀 보험이 잘 들어가 있는지 걱정되시는 분</li>
+			</ul>
+		</section>
+
+		<section class="section">
+			<h2>무엇을 도와드리나요?</h2>
+			<ul>
+				<li><strong>기존 보험 분석</strong> ? 현재 가입한 보험 증권을 바탕으로 보장 내용과 중복 보장을 정리합니다.</li>
+				<li><strong>불필요한 보험 점검</strong> ? 실제로 도움이 되지 않거나 과도하게 중복된 보장이 있는지 체크합니다.</li>
+				<li><strong>보장 공백 체크</strong> ? 큰 병, 사고, 노후 등 중요한 위험에 대한 보장 공백이 있는지 확인합니다.</li>
+			</ul>
+			<div class="tag-row">
+				<div class="tag strong">기존 보험 유지 여부 판단</div>
+				<div class="tag">보험료 절감 가능성 점검</div>
+				<div class="tag">필요한 보장만 남기기</div>
+			</div>
+		</section>
+
+		<section class="section">
+			<h2>안심하고 상담받으셔도 됩니다</h2>
+			<div class="highlight-box">
+				<strong>? 상담 비용 없음</strong><br/>
+				<strong>? 계약 강요 없음</strong><br/>
+				<strong>? 고객 동의 없는 보험 변경 없음</strong>
+			</div>
+			<div class="badge-row">
+				<div class="badge-pill">상담만 가능, 가입은 선택</div>
+				<div class="badge-pill">개인정보는 상담 목적 외 사용 금지</div>
+			</div>
+		</section>
+
+		<section class="section">
+			<h2>상담은 이렇게 진행됩니다</h2>
+			<ul>
+				<li>아래에 <strong>이름과 연락처</strong>를 남겨주세요.</li>
+				<li>확인 후, 상담 가능한 시간으로 연락을 드립니다.</li>
+				<li>전화·메신저로 1차 상담 진행 후, 필요 시 <strong>방문 상담</strong>도 가능합니다.</li>
+			</ul>
+		</section>
+
+		<section class="section">
+			<h2>무료 상담 신청</h2>
+			<p class="note">※ 이름과 연락처만 남겨주시면 순서대로 연락드리겠습니다.</p>
+
+			<form onsubmit="return handleSubmit(event)">
+				<div class="field">
+					<label for="name">이름<span class="required">*</span></label>
+					<input type="text" id="name" name="name" placeholder="홍길동" required />
+				</div>
+
+				<div class="field">
+					<label for="phone">전화번호<span class="required">*</span></label>
+					<input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
+					<div class="helper">연락 가능한 번호를 정확하게 입력해 주세요.</div>
+				</div>
+
+				<div class="field">
+					<label for="message">궁금하신 점 / 현재 고민 (선택)</label>
+					<textarea id="message" name="message" placeholder="예) 실손보험이 두 개라 하나를 정리해도 되는지 궁금합니다."></textarea>
+				</div>
+
+				<div class="privacy-box">
+					<strong>[개인정보 수집·이용 동의 안내]</strong><br/><br/>
+					수집 항목: 이름, 전화번호, (선택) 상담 내용<br/>
+					수집 목적: 보험 상담 및 방문 상담 연락<br/>
+					보유 기간: 상담 종료 후 1년<br/>
+					※ 동의하지 않을 경우 상담 신청이 제한됩니다.
+				</div>
+
+				<div class="privacy-consent">
+					<input type="checkbox" id="privacy" required />
+					<label for="privacy">위 내용을 확인하였으며, 개인정보 수집·이용에 동의합니다.</label>
+				</div>
+
+				<button type="submit">? 무료 보험 상담 신청하기</button>
+			</form>
+		</section>
+
+		<div class="footer">
+			내보험 바로알기 · 상담 전용 페이지
+		</div>
+	</div>
+
+	<script>
+		// 나중에 구글시트 연동용 ENDPOINT 넣을 때 여기 수정하면 됨.
+		const ENDPOINT = "YOUR_WEB_APP_URL_HERE"; // Apps Script 웹앱 URL
+
+		async function handleSubmit(event) {
+			event.preventDefault();
+
+			const name = document.getElementById("name").value.trim();
+			const phone = document.getElementById("phone").value.trim();
+			const message = document.getElementById("message").value.trim();
+			const privacyChecked = document.getElementById("privacy").checked;
+
+			if (!name || !phone) {
+				alert("이름과 전화번호를 입력해 주세요.");
+				return false;
+			}
+			if (!privacyChecked) {
+				alert("개인정보 수집·이용에 동의해 주세요.");
+				return false;
+			}
+
+			const payload = {
+				name,
+				phone,
+				message
+			};
+
+			// ENDPOINT를 아직 안 넣었으면, 화면에서만 접수 완료 알림
+			if (!ENDPOINT || ENDPOINT === "YOUR_WEB_APP_URL_HERE") {
+				alert("상담 신청이 접수되었습니다. (테스트 모드: 구글시트 연동 전)");
+				[event.target](http://event.target).reset();
+				return false;
+			}
+
+			try {
+				const res = await fetch(ENDPOINT, {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json"
+					},
+					body: JSON.stringify(payload)
+				});
+
+				const result = await res.json();
+
+				if (result.success) {
+					alert("상담 신청이 접수되었습니다. 확인 후 순서대로 연락드리겠습니다.");
+					[event.target](http://event.target).reset();
+				} else {
+					console.error(result);
+					alert("일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+				}
+			} catch (err) {
+				console.error(err);
+				alert("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+			}
+
+			return false;
+		}
+	</script>
+</body>
+</html>
